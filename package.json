@@ -1,0 +1,31 @@
+{
+  "name": "prs-playwright-bdd-",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "npx bddgen && npx playwright test",
+    "testui": "npx bddgen && npx playwright test --ui",
+    "report": "npx http-server ./cucumber-report -c-1 -a localhost -o index.html",
+    "watch:bdd": "nodemon -w ./features -e feature,js,ts --exec \"npx bddgen\"",
+    "watch:pw": "playwright test --ui",
+    "watch": "run-p watch:*",
+    "codegen": "npx playwright codegen"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "^20.9.4",
+    "http-server": "14.1.1",
+    "nodemon": "^3.1.9",
+    "npm-run-all": "^4.1.5",
+    "playwright-bdd": "^8.2.1",
+    "prettier": "3.4.2",
+    "prettier-plugin-gherkin": "^3.1.1",
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^16.5.0",
+    "exceljs": "^4.4.0",
+    "xlsx": "^0.18.5"
+  }
+}
