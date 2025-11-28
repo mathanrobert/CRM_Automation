@@ -4,59 +4,69 @@ import { TrancheDetails } from "./TrancheDetails";
 
 export class TestData
 {
-    //Stage data
-    StageName?: string;
-    StageStDt?: string;
-    StageEnDt?: string;
-    StageStatus?: string;
-    //PFI Account data
-    PFIName?: string;
-    PFIStatus?: string;
-    //PFI User data
-    UserFirstName?: string;
-    UserLastName?: string;
-    UserRole?: string;
-    UserEmail?: string;
-    //PFI Project
-    ProjectName?: string;
-    ProjectPFI?: string;
-    ProjectStage?: string;    
-    MandateLetterDate?: string;   
-    RiskSharingAgreementSigningDate?: string;  
-    OpsID?: string;
-    OpsName?: string;
-    OpsRole?: string;
-    TrancheA?: TrancheDetails;
-    TrancheB?: TrancheDetails;
-    //Admin
-    InclusionReportGracePeriod: string;
-    QuarterlyReportGracePeriod: string;
+    //IA Project
+    testId?: string;
+    enterpriseName?: string;
+    industry?: string;
+    Funding_Agreement_Name?: string;
+    FA_Contract_Date?: string;
+    CoOrdinator?: String;
+    Project_Title?: string;
+    Project_Budget?: string;
+
+    
+    //Pipeline Conception task
+    PlannedStartYear?: string;
+    PlannedStartMonth?: string;
+    PlannedStartDate?: string;
+    PlannedEndDate?: string;
+    ProjectProspective?: string;
 
     constructor()
     {
-        this.StageName= "Stage"+InputTextGenerators.timeStamp(); 
-        this.StageStDt = InputTextGenerators.addDaysToDate(-1);
-        this.StageEnDt = InputTextGenerators.addDaysToDate(1);
-        this.StageStatus= "Active";  
-        this.PFIName= "PFI"+InputTextGenerators.timeStamp();
-        this.PFIStatus= "Active";        
-        this.UserFirstName= "AutomationTestUser";
-        this.UserLastName= "LN"+InputTextGenerators.timeStamp();
-        this.UserRole= "PFI User";
-        this.UserEmail= this.UserFirstName+"_"+this.UserLastName+"@test.com";
-        this.ProjectName = "AutomationProject"+InputTextGenerators.timeStamp(); 
-        this.ProjectPFI = process.env.PFIName;
-        this.ProjectStage = process.env.PFISTAGE;    
-        this.MandateLetterDate = InputTextGenerators.addDaysToDate(0);
-        this.RiskSharingAgreementSigningDate = InputTextGenerators.addDaysToDate(0);
-        this.OpsID = process.env.OpsID;
-        this.OpsName = process.env.OpsName;
-        this.OpsRole = process.env.OpsRole;
-        this.TrancheA = new TrancheDetails("Tranche A");
-        this.TrancheB = new TrancheDetails("Tranche B");
-        this.InclusionReportGracePeriod = 0+"";
-        this.QuarterlyReportGracePeriod = 90+"";
+        this.PlannedStartYear = InputTextGenerators.getCurrentYear()+"";
+        this.PlannedStartMonth = InputTextGenerators.getCurrentMonth()+"";
+        this.PlannedStartDate = InputTextGenerators.getCurrentDate()+"";
+        this.PlannedEndDate = InputTextGenerators.addDaysToDate(365);
+        this.ProjectProspective = "Testing";
+        this.enterpriseName = "test-app-2858-1";
+        this.industry = "Wireless Telecommunication";
+        this.Funding_Agreement_Name='14417 - ASB Programme in Kazakhstan SSF 2020'
+        this.FA_Contract_Date='01/12/2020';
+        this.CoOrdinator='ASB TC/LM';
+        this.Project_Title='IA_Automation_';
+        this.Project_Budget='10';
+        }
 
+    /**
+     * Generate a random integer between min and max (inclusive)
+     * @example
+     * // Returns a random number between 1 and 10
+     * const num = TestData.getRandomNumber(1, 10);
+     */
+    public static getRandomNumber(min: number, max: number): number {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
+    /**
+     * Generate a random project ID with specified length
+     * @example
+     * // Returns something like "IA_2358"
+     * const id = TestData.getRandomProjectId();
+     */
+    public static getRandomProjectId(prefix: string = "IA_"): string {
+        const randomNum = Math.floor(Math.random() * 10000);
+        return `${prefix}${randomNum.toString().padStart(4, '0')}`;
+    }
+
+    /**
+     * Generate a random budget amount between min and max
+     * @example
+     * // Returns a random budget between 1000 and 5000
+     * const budget = TestData.getRandomBudget(1000, 5000);
+     */
+    public static getRandomBudget(min: number = 1000, max: number = 10000): string {
+        const randomAmount = Math.floor(Math.random() * (max - min + 1)) + min;
+        return randomAmount.toString();
+    }
 }

@@ -1,10 +1,41 @@
 import { Locator } from "@playwright/test";
 import { chromium, Browser,BrowserContext , Page } from '@playwright/test';
 import fs from 'fs';
+import * as XLSX from 'xlsx';
 
 export class PlaywrightUtilities
 {
-   
+  
+public static async ReadExcel(filePath: string, sheetName?: string): Promise<any[]> {
+        try {
+            // Check if file exists
+            if (!fs.existsSync(filePath)) {
+                throw new Error(`Excel file not found at path: ${filePath}`);
+            }
+
+            // Read the Excel file
+            const workbook = XLSX.readFile(filePath);
+
+            // If no sheet name provided, use first sheet
+            const sheet = sheetName || workbook.SheetNames[0];
+
+            // Check if sheet exists
+            if (!workbook.SheetNames.includes(sheet)) {
+                throw new Error(`Sheet "${sheet}" not found in Excel file. Available sheets: ${workbook.SheetNames.join(', ')}`);
+            }
+
+            // Get worksheet
+            const worksheet = workbook.Sheets[sheet];
+
+            // Convert to JSON
+            const data = XLSX.utils.sheet_to_json(worksheet);
+            return data;
+        } catch (error) {
+            console.error(`Error reading Excel file: ${error}`);
+                               throw error;
+        }
+    }
+
 /**
    * Playwright utility method that will clear, type string and press enter
    *
@@ -12,7 +43,9 @@ export class PlaywrightUtilities
    * @param input - Input string to be typed
    *
    */
-    public static async clearAndEnterTextInInputBox(locator: Locator, input: string)
+
+
+  public static async clearAndEnterTextInInputBox(locator: Locator, input: string)
     {
         await locator.clear();
         await locator.fill(input);
@@ -44,11 +77,8 @@ export class PlaywrightUtilities
         let page = await context.newPage();
         await page.setDefaultTimeout(10000);
         await page.setDefaultNavigationTimeout(30000);
-      //   await page.evaluate(()=> {
-      //    (document.body.style as any).zoom = '75%';
-      // })
       
-      await page.waitForTimeout(2000);
+      
         return page;
    
    }
@@ -148,5 +178,4 @@ public static async setZoomSizeTo90Percent(page: Page)
 //_________________________________________________________________________________________________
 
 
-   
 }

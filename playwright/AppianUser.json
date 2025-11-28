@@ -1,0 +1,53 @@
+{
+  "cookies": [
+    {
+      "name": "JSESSIONID",
+      "value": "E1D047E7A089694E6336E37E59A382FD",
+      "domain": "ebrdtest.appiancloud.com",
+      "path": "/suite",
+      "expires": -1,
+      "httpOnly": true,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__appianCsrfToken",
+      "value": "bf9c7729-a6c6-4452-b79e-ae5fbf282a4b",
+      "domain": "ebrdtest.appiancloud.com",
+      "path": "/suite",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    },
+    {
+      "name": "__appianMultipartCsrfToken",
+      "value": "2980597d-f26a-47b0-a48e-283d0f71be0b",
+      "domain": "ebrdtest.appiancloud.com",
+      "path": "/suite",
+      "expires": -1,
+      "httpOnly": false,
+      "secure": true,
+      "sameSite": "None"
+    }
+  ],
+  "origins": [
+    {
+      "origin": "https://ebrdtest.appiancloud.com",
+      "localStorage": [
+        {
+          "name": "LAST_ACTIVITY.__expiration",
+          "value": "1758125177569"
+        },
+        {
+          "name": "LAST_ACTIVITY",
+          "value": "1758038777569"
+        },
+        {
+          "name": "REMEMBER_ME_ENABLED",
+          "value": "off"
+        }
+      ]
+    }
+  ]
+}

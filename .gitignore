@@ -27,3 +27,8 @@ build-archive.log
 /allure-results
 playwright/.auth
 env/.env.secret
+
+# Playwright
+/playwright-report/
+/blob-report/
+/playwright/.cache/

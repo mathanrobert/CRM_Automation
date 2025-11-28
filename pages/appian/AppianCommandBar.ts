@@ -1,13 +1,13 @@
 
 import {Page} from "playwright";
 import { PlaywrightUtilities } from "../../utilities/PlaywrightUtilities";
-export class PRSCommandBar
+export class AppianCommandBar
 {
-    constructor(prspage : Page)
+    constructor(appianPage : Page)
     {
-        this.prspage = prspage;
+        this.appianPage = appianPage;
     }
-    private prspage : Page;
+    private appianPage : Page;
     private commandBarBaseXML = '//ul[@data-lp-id]//span/span';
 /**
    * This is a common method for Clicking the Menu in Command Bar 
@@ -20,9 +20,9 @@ export class PRSCommandBar
    */
     private async clickCommand(command: string)
     {
-        await this.prspage.getByRole('menuitem',{ name: command, exact: true  }).nth(0).hover();
-        await this.prspage.waitForTimeout(2000);
-        await this.prspage.getByRole('menuitem',{ name: command, exact: true  }).nth(0).click();
+        await this.appianPage.getByRole('menuitem',{ name: command, exact: true  }).nth(0).hover();
+        await this.appianPage.waitForTimeout(2000);
+        await this.appianPage.getByRole('menuitem',{ name: command, exact: true  }).nth(0).click();
     }
 //_________________________________________________________________________________________________
 /**
@@ -36,8 +36,8 @@ export class PRSCommandBar
    */
  private async clickCommandButton(command: string)
  {
-     // await this.prspage.locator(this.commandBarBaseXML+"[text()='"+command+"']").nth(0).click({timeout: 120000});
-     await this.prspage.getByRole('button',{ name: command, exact: true }).nth(0).click({timeout: 120000});
+     // await this.appianPage.locator(this.commandBarBaseXML+"[text()='"+command+"']").nth(0).click({timeout: 120000});
+     await this.appianPage.getByRole('button',{ name: command, exact: true }).nth(0).click({timeout: 120000});
  }
 //_________________________________________________________________________________________________
 /**

@@ -1,14 +1,22 @@
-import { PRSNavigationTab } from '../pages/prs/PRSNavigationTab';
-import { Given, When, Then } from './fixtures';
 
-Given("PRS User logs in using test login", async function({prsLoginPage, prsHomePage, clientPortalLoginPage})
+import { Given, When, Then } from './fixtures';
+import {credentials} from '../constants/Credentials';
+Given("the user logs in using {string} user", async function({appianHomePage, appianLoginPage}, userType: string)
 {
-    await prsLoginPage.loginPRS(process.env.PRSuname,process.env.PRSpwd,"PRSuser")
-    await prsHomePage.checkPageTitle();
+    const creds= credentials[userType.toUpperCase()];
+    if(!creds) throw new Error(`Unknown user type: ${userType}`);
+    await appianLoginPage.loginAppian(creds.username, creds.password, "AppianUser");
+    await appianHomePage.checkPageTitle(creds.usertitle,);    
 });
+
+When("the user searches the {string} for the IA Project", async function ({appianLoginPage,appianHomePage,iaProjectPage}, taskname:string){
+    console.log("Searching the task");
+    await appianHomePage.searchTask(taskname); 
+});
+
 //_________________________________________________________________________________________________
 
-
+/*
 Given("Users logs in using test login", async function({prsLoginPage,prsAdminLoginPage, prsHomePage, prsAdminHomePage, clientPortalLoginPage})
 {
     await Promise.all([ 
@@ -86,4 +94,4 @@ Given("PRS User navigates to {string} page", async function({prsNavigationTab}, 
             break;
     }
  }
-//_________________________________________________________________________________________________
+//_________________________________________________________________________________________________*/
