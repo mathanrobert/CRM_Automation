@@ -1,13 +1,8 @@
+
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig, cucumberReporter } from 'playwright-bdd';
 
-const testDir = defineBddConfig({
-  features: 'features/*.feature',
-  steps: ['steps/*.ts','steps/hooks/*.ts'],
-});
-
 export default defineConfig({
-  testDir,
   reporter: [
     cucumberReporter('html', {
       outputFile: 'cucumber-report/index.html',
@@ -21,8 +16,16 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'Microsoft Edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge' }, // or 'msedge-dev'
+      name: 'BDD',
+      testDir: defineBddConfig({
+        features: 'features/*.feature',
+        steps: ['steps/*.ts', 'steps/hooks/*.ts'],
+      }),
+    },
+    {
+      name: 'Spec',
+      testDir: 'html',
+      use: { ...devices['Desktop Edge'], channel: 'msedge' },
     },
   ],
   globalSetup: './global-setup.ts',
