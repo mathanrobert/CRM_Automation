@@ -1,0 +1,119 @@
+// (function () {
+//    var isFormSubmitted = JSON.parse(sessionStorage.getItem('FormSubmitted') || 'false');
+//    var eventNames = JSON.parse(sessionStorage.getItem('EventNames') || '[]');
+//    var paths = JSON.parse(sessionStorage.getItem('UserJourneyPaths') || '[]');
+//    var currentPath = window.location.pathname;
+
+//    // Check for gtm.formSubmit in dataLayer directly
+//    var formSubmitEventFound = false;
+//    if (Array.isArray(window.dataLayer)) {
+//        window.dataLayer.forEach(function (eventObj) {
+//            if (eventObj.event) {
+//                // Track unique event names
+//                if (!eventNames.includes(eventObj.event)) {
+//                    eventNames.push(eventObj.event);
+//                }
+
+//                // Check for form submit
+//                if (eventObj.event === 'gtm.formSubmit') {
+//                    formSubmitEventFound = true;
+//                }
+//            }
+//        });
+//    }
+
+//    // Save updated events list
+//    sessionStorage.setItem('EventNames', JSON.stringify(eventNames));
+
+//    // Do nothing if already marked as submitted
+//    if (isFormSubmitted) return;
+
+//    // Handle form submit
+//    if (formSubmitEventFound) {
+//        var leadPath = 'lead_' + currentPath;
+//        if (paths.length === 0 || paths[paths.length - 1] !== leadPath) {
+//            paths.push(leadPath);
+//        }
+//        sessionStorage.setItem('FormSubmitted', 'true'); // ✅ THIS LINE
+//    } else {
+//        if (paths.length === 0 || paths[paths.length - 1] !== currentPath) {
+//            paths.push(currentPath);
+//        }
+//    }
+
+//    sessionStorage.setItem('UserJourneyPaths', JSON.stringify(paths));
+
+//    // Push to dataLayer
+//    window.dataLayer = window.dataLayer || [];
+//    window.dataLayer.push({
+//        event: 'userJourney',
+//        pagePath0: paths[0] || '',
+//        pagePath1: paths[1] || '',
+//        pagePath2: paths[2] || '',
+//        pagePath3: paths[3] || '',
+//        pagePath4: paths[4] || ''
+//    });
+// })();
+
+(function () {
+   var isFormSubmitted = JSON.parse(sessionStorage.getItem('FormSubmitted') || 'false');
+   var eventNames = JSON.parse(sessionStorage.getItem('EventNames') || '[]');
+   var paths = JSON.parse(sessionStorage.getItem('UserJourneyPaths') || '[]');
+   var currentPath = window.location.pathname;
+
+   var formSubmitEventFound = false;
+
+   // Check for gtm.formSubmit in dataLayer
+   if (Array.isArray(window.dataLayer)) {
+       window.dataLayer.forEach(function (eventObj) {
+           if (eventObj.event) {
+               if (!eventNames.includes(eventObj.event)) {
+                   eventNames.push(eventObj.event);
+               }
+               if (eventObj.event === 'gtm.formSubmit') {
+                   formSubmitEventFound = true;
+               }
+           }
+       });
+   }
+
+   sessionStorage.setItem('EventNames', JSON.stringify(eventNames));
+
+   if (isFormSubmitted) return;
+
+   if (formSubmitEventFound) {
+       // ✅ Replace the first occurrence of currentPath with lead_
+       var replaced = false;
+       for (var i = 0; i < paths.length; i++) {
+           if (paths[i] === currentPath) {
+               paths[i] = 'lead_' + currentPath;
+               replaced = true;
+               break;
+           }
+       }
+       // If not found, push it
+       if (!replaced) {
+           paths.push('lead_' + currentPath);
+       }
+
+       sessionStorage.setItem('FormSubmitted', 'true');
+   } else {
+       if (paths.length === 0 || paths[paths.length - 1] !== currentPath) {
+           paths.push(currentPath);
+       }
+   }
+
+   sessionStorage.setItem('UserJourneyPaths', JSON.stringify(paths));
+
+   window.dataLayer = window.dataLayer || [];
+   window.dataLayer.push({
+       event: 'userJourney',
+       pagePath0: paths[0] || '',
+       pagePath1: paths[1] || '',
+       pagePath2: paths[2] || '',
+       pagePath3: paths[3] || '',
+       pagePath4: paths[4] || ''
+   });
+})();
+
+
